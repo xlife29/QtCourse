@@ -13,7 +13,7 @@ debug/
 release/
 build/
 .build/
-chat_server.log
+/chat_server.log
 
 # temporary document inspection images
 .inspect/
