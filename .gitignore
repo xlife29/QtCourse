@@ -1,0 +1,20 @@
+# Qt Creator / qmake outputs
+.qmake.stash
+Makefile
+Makefile.*
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.a
+*.pro.user*
+debug/
+release/
+build/
+.build/
+chat_server.log
+
+# temporary document inspection images
+.inspect/
+__pycache__/
