@@ -1,0 +1,2 @@
+PASS: Qt offscreen UI initialized: server/release/chat_server.exe
+PASS: Qt offscreen UI initialized: client/release/chat_client.exe
