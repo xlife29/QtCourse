@@ -14,6 +14,8 @@ release/
 build/
 .build/
 /chat_server.log
+/实验4-多线程程序设计_2026秋.docx
+/~$*.docx
 
 # temporary document inspection images
 .inspect/
