@@ -1,0 +1,15 @@
+VS Code Debug build smoke test — 2026-12-08
+Server binary: build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/server/debug/chat_server.exe
+Command: python tools/smoke_test.py --server <Debug server exe> --qt-bin D:\software\QT\6.9.1\mingw_64\bin --log-output test-results/vscode_chat_server.log
+Process exit code: 0
+
+PASS: second server was refused on an occupied port
+PASS: three clients logged in; all user lists converged
+PASS: duplicate nickname was rejected without changing the online list
+PASS: fragmented and coalesced TCP frames were parsed; broadcasts reached each client once
+PASS: private message reached sender and recipient only
+PASS: explicit logout removed the user from all lists
+PASS: abrupt disconnect cleaned up the user; the remaining session stayed usable
+PASS: client observed server shutdown; server restarted and accepted a reconnection
+
+Detailed server event log: test-results/vscode_chat_server.log

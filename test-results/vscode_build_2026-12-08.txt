@@ -1,0 +1,21 @@
+VS Code task build verification — 2026-12-08
+Environment: Windows 64-bit, Qt 6.9.1 MinGW 13.1.0.
+
+The .vscode/tasks.json task graph configures each qmake subproject separately and builds its Makefile.Debug directly.
+
+Configure exit codes:
+- server/server.pro: 0
+- client/client.pro: 0
+- thread_demo/thread_demo.pro: 0
+
+Forced Debug rebuild command for each project:
+mingw32-make -B -f Makefile.Debug -j4
+
+Build exit codes:
+- server: 0 -> build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/server/debug/chat_server.exe
+- client: 0 -> build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/client/debug/chat_client.exe
+- thread_demo: 0 -> build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/thread_demo/debug/semaphore_demo.exe
+
+A direct root subdirs Makefile build returned Error -1073741502 while starting a recursive make child. The VS Code task avoids that recursive root rule by invoking each child's Debug Makefile directly.
+
+Note: commands were run in the configured build directories; this verifies the task command paths and generated artifacts. The VS Code GUI task picker itself was not operated in this session.

@@ -18,6 +18,15 @@
 
 服务器默认监听 IPv4 `0.0.0.0:45454`。先启动 `chat_server`，再运行多个 `chat_client` 实例；客户端默认连接 `127.0.0.1:45454`。同一服务器上的昵称不区分大小写且不能重复。
 
+## 在 VS Code 中构建和运行
+
+1. 用 VS Code 打开项目根目录 `D:\QT\test04`。
+2. 按 `Ctrl+Shift+B`，选择 **Qt: Build all (Debug)**。工作区任务会依次用 qmake 配置并构建服务器、客户端和信号量示例。
+3. 按 `Ctrl+Shift+P`，运行 **Terminal: Run Task**，选择 **Qt: Run server** 启动服务器，再选择 **Qt: Run client** 启动客户端。可以重复启动客户端任务以打开多个客户端窗口。
+4. **Qt: Run semaphore demo** 可单独启动生产者/消费者示例。
+
+`.vscode/tasks.json` 当前按本机 Qt 6.9.1 MinGW 安装路径配置。如果 Qt 或 MinGW 安装在其他位置，先更新任务中的 qmake、MinGW `bin` 和 Qt `plugins` 路径。任务使用项目 `build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/` 下的 Debug 可执行文件。由于本机 MinGW 的根 `subdirs` Makefile 递归构建曾报子进程初始化错误，任务会分别配置并直接构建三个子项目。
+
 ## 通信与线程说明
 
 - TCP 使用 UTF-8、每行一个 JSON 对象的帧格式。解析器保留未收完整的尾部数据，可处理 TCP 粘包和拆包；单帧上限为 64 KiB，消息正文上限为 2000 字符。

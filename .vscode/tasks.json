@@ -1,0 +1,159 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Qt: Configure server (Debug)",
+      "type": "process",
+      "command": "D:/software/QT/6.9.1/mingw_64/bin/qmake.exe",
+      "args": [
+        "${workspaceFolder}/server/server.pro",
+        "-spec",
+        "win32-g++",
+        "CONFIG+=debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/server"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Qt: Configure client (Debug)",
+      "type": "process",
+      "command": "D:/software/QT/6.9.1/mingw_64/bin/qmake.exe",
+      "args": [
+        "${workspaceFolder}/client/client.pro",
+        "-spec",
+        "win32-g++",
+        "CONFIG+=debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/client"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Qt: Configure semaphore demo (Debug)",
+      "type": "process",
+      "command": "D:/software/QT/6.9.1/mingw_64/bin/qmake.exe",
+      "args": [
+        "${workspaceFolder}/thread_demo/thread_demo.pro",
+        "-spec",
+        "win32-g++",
+        "CONFIG+=debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/thread_demo"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Qt: Build server (Debug)",
+      "type": "process",
+      "command": "D:/software/QT/Tools/mingw1310_64/bin/mingw32-make.exe",
+      "args": ["-f", "Makefile.Debug", "-j4"],
+      "options": {
+        "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/server",
+        "env": {
+          "PATH": "D:/software/QT/Tools/mingw1310_64/bin;D:/software/QT/6.9.1/mingw_64/bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Qt: Build client (Debug)",
+      "type": "process",
+      "command": "D:/software/QT/Tools/mingw1310_64/bin/mingw32-make.exe",
+      "args": ["-f", "Makefile.Debug", "-j4"],
+      "options": {
+        "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/client",
+        "env": {
+          "PATH": "D:/software/QT/Tools/mingw1310_64/bin;D:/software/QT/6.9.1/mingw_64/bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Qt: Build semaphore demo (Debug)",
+      "type": "process",
+      "command": "D:/software/QT/Tools/mingw1310_64/bin/mingw32-make.exe",
+      "args": ["-f", "Makefile.Debug", "-j4"],
+      "options": {
+        "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/thread_demo",
+        "env": {
+          "PATH": "D:/software/QT/Tools/mingw1310_64/bin;D:/software/QT/6.9.1/mingw_64/bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Qt: Build all (Debug)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Qt: Configure server (Debug)",
+        "Qt: Configure client (Debug)",
+        "Qt: Configure semaphore demo (Debug)",
+        "Qt: Build server (Debug)",
+        "Qt: Build client (Debug)",
+        "Qt: Build semaphore demo (Debug)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Qt: Run server",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/server/debug/chat_server.exe",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "D:/software/QT/6.9.1/mingw_64/bin;D:/software/QT/Tools/mingw1310_64/bin;${env:PATH}",
+          "QT_PLUGIN_PATH": "D:/software/QT/6.9.1/mingw_64/plugins"
+        }
+      },
+      "dependsOn": "Qt: Build all (Debug)",
+      "presentation": {
+        "panel": "new",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Qt: Run client",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/client/debug/chat_client.exe",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "D:/software/QT/6.9.1/mingw_64/bin;D:/software/QT/Tools/mingw1310_64/bin;${env:PATH}",
+          "QT_PLUGIN_PATH": "D:/software/QT/6.9.1/mingw_64/plugins"
+        }
+      },
+      "dependsOn": "Qt: Build all (Debug)",
+      "presentation": {
+        "panel": "new",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Qt: Run semaphore demo",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/thread_demo/debug/semaphore_demo.exe",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "D:/software/QT/6.9.1/mingw_64/bin;D:/software/QT/Tools/mingw1310_64/bin;${env:PATH}"
+        }
+      },
+      "dependsOn": "Qt: Build all (Debug)",
+      "presentation": {
+        "panel": "new",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
